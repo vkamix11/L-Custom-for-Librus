@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L+ Custom for Librus – instalacja</title>
+<link rel="icon" href="https://files.catbox.moe/dzglsv.jpg">
+<style>
+:root{
+  --bg:#e9eef3; --panel:#ffffff; --ink:#18222e; --muted:#5b6b7b;
+  --line:#cfd8e1; --accent:#1f6f5c; --accent-d:#17564a; --soft:#f3f6f9; --warn:#b4690e;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#11181f;--panel:#1a232d;--ink:#e8eef4;--muted:#93a4b5;--line:#2c3945;--accent:#3fae93;--accent-d:#34967f;--soft:#202b36;--warn:#e0a458}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  display:flex;flex-direction:column;align-items:center;padding:48px 16px 40px;min-height:100vh}
+header{text-align:center;max-width:560px;margin-bottom:32px}
+.logo{width:96px;height:96px;border-radius:24px;object-fit:cover;display:block;margin:0 auto 18px;box-shadow:0 0 0 4px var(--panel),0 0 0 5px var(--line)}
+h1{font-size:2rem;line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+header p{margin:0;color:var(--muted)}
+main{width:100%;max-width:1060px;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:start}
+main:has(.card.hide){max-width:700px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.card.you{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.hide{display:none}
+.ico{width:56px;height:56px;margin:0 auto 10px;display:block}
+.card h2{margin:0 0 4px;font-size:1.25rem}
+.sub{margin:0 0 18px;color:var(--muted);font-size:.95rem}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px 18px;border-radius:12px;border:0;
+  background:var(--accent);color:#fff;font:600 1rem/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:background .15s,transform .1s}
+.btn:hover{background:var(--accent-d)}
+.btn:active{transform:scale(.98)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line);margin-top:10px}
+.btn.ghost:hover{background:var(--line)}
+.btn.off{background:var(--soft);color:var(--muted);border:1px dashed var(--line);cursor:default;pointer-events:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);padding:5px 12px;border-radius:99px;margin-bottom:16px}
+.badge svg{width:16px;height:16px}
+.info{text-align:left;margin-top:16px;border-top:1px solid var(--line);padding-top:16px;font-size:.95rem}
+.info[hidden]{display:none}
+.info p{margin:0 0 12px}
+.vm{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);text-decoration:none;color:var(--ink);margin:0 0 14px}
+.vm:hover{border-color:var(--accent)}
+.vm i{flex:none;width:44px;height:44px;border-radius:11px;background:#2b3a4a;color:#7fe3c4;display:grid;place-items:center;font:700 15px/1 Consolas,monospace;font-style:normal}
+.vm b{display:block;font-size:1rem}
+.vm span{font-size:.85rem;color:var(--muted)}
+ol{margin:0 0 12px;padding-left:22px}
+ol li{margin-bottom:8px}
+.note{font-size:.88rem;color:var(--muted);background:var(--soft);border-radius:10px;padding:10px 12px;margin:0}
+footer{margin-top:28px;font-size:.85rem;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <img class="logo" src="https://files.catbox.moe/dzglsv.jpg" alt="Logo L+ Custom for Librus">
+  <h1>L+ Custom for Librus</h1>
+  <p>Wybierz swoją przeglądarkę i zainstaluj dodatek w kilka kliknięć.</p>
+</header>
+
+<main>
+
+  <!-- EDGE: zawsze widoczny -->
+  <section class="card" id="edge">
+    <img class="ico" src="https://cdn.jsdelivr.net/gh/alrra/browser-logos@main/src/edge/edge.svg" alt="" width="56" height="56">
+    <h2>Microsoft Edge</h2>
+    <p class="sub">Oficjalne rozszerzenie, instalacja jednym kliknięciem.</p>
+    <a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/l-custom-for-librus/hjndeihlbapeflhhamafjnfoobonkhef">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+      Zainstaluj w Edge
+    </a>
+  </section>
+
+  <!-- CHROME / BRAVE / CHROMIUM: tylko gdy user agent to Chromium bez Edge -->
+  <section class="card hide" id="chromium">
+    <img class="ico" id="icoBrowser" alt="" width="56" height="56" style="visibility:hidden">
+    <h2 id="chromiumName">Chromium</h2>
+    <p class="sub">Dodatek działa jako skrypt w Violentmonkey (darmowy menedżer skryptów).</p>
+    <a class="btn" href="https://greasyfork.org/pl/scripts/561980-librus-custom-unofficial">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+      Zainstaluj skrypt
+    </a>
+    <button class="btn ghost" type="button" data-toggle="infoChromium" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>
+      Najpierw przeczytaj: jak to zainstalować
+    </button>
+
+    <div class="info" id="infoChromium" hidden>
+      <p><b>Potrzebujesz Violentmonkey.</b> To mały dodatek, który uruchamia skrypty na stronach. Zainstalujesz go raz i działa na stałe.</p>
+      <a class="vm" href="https://chromewebstore.google.com/detail/violentmonkey/jinjaccalgkegednnccohejagnlnfdag?pli=1" target="_blank" rel="noopener">
+        <i>&lt;/&gt;</i>
+        <div><b>Violentmonkey</b><span>Kliknij, aby otworzyć w sklepie Chrome</span></div>
+      </a>
+      <ol>
+        <li>Kliknij kafelek Violentmonkey powyżej.</li>
+        <li>W sklepie wybierz <b>Dodaj do Chrome</b> (lub Dodaj do Brave).</li>
+        <li>Potwierdź uprawnienia przyciskiem <b>Dodaj rozszerzenie</b>.</li>
+        <li>Wróć na tę stronę i kliknij <b>Zainstaluj skrypt</b>.</li>
+        <li>Na stronie Greasy Fork kliknij zielony przycisk <b>Zainstaluj ten skrypt</b>.</li>
+        <li>W oknie Violentmonkey kliknij <b>Potwierdź instalację</b>. Gotowe, otwórz Librusa.</li>
+      </ol>
+      <p class="note">Jeśli skrypt się nie uruchamia: wejdź w <b>chrome://extensions</b> (w Brave <b>brave://extensions</b>), otwórz Szczegóły Violentmonkey i włącz <b>Zezwalaj na skrypty użytkownika</b>. W części wersji Chrome trzeba też włączyć Tryb dewelopera.</p>
+    </div>
+  </section>
+
+  <!-- FIREFOX: zawsze widoczny -->
+  <section class="card" id="firefox">
+    <img class="ico" src="https://cdn.jsdelivr.net/gh/alrra/browser-logos@main/src/firefox/firefox.svg" alt="" width="56" height="56">
+    <h2>Mozilla Firefox</h2>
+    <p class="sub">Oficjalna wersja jest w trakcie weryfikacji.</p>
+    <span class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      Czeka na zatwierdzenie
+    </span>
+    <span class="btn off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      Wersja Firefox pojawi się po zatwierdzeniu
+    </span>
+    <button class="btn ghost" type="button" data-toggle="infoFirefox" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>
+      Jak zainstalować już teraz
+    </button>
+
+    <div class="info" id="infoFirefox" hidden>
+      <p><b>Zanim Mozilla zatwierdzi dodatek,</b> możesz używać wersji skryptowej. Potrzebujesz do niej Violentmonkey.</p>
+      <a class="vm" href="https://addons.mozilla.org/firefox/addon/violentmonkey/" target="_blank" rel="noopener">
+        <i>&lt;/&gt;</i>
+        <div><b>Violentmonkey</b><span>Kliknij, aby otworzyć w sklepie Firefox</span></div>
+      </a>
+      <ol>
+        <li>Kliknij kafelek Violentmonkey powyżej.</li>
+        <li>Wybierz <b>Dodaj do Firefoksa</b> i potwierdź uprawnienia przyciskiem <b>Dodaj</b>.</li>
+        <li>Otwórz stronę skryptu na Greasy Fork i kliknij <b>Zainstaluj ten skrypt</b>.</li>
+        <li>W oknie Violentmonkey kliknij <b>Potwierdź instalację</b>.</li>
+      </ol>
+      <a class="btn" href="https://greasyfork.org/pl/scripts/561980-librus-custom-unofficial">Otwórz skrypt na Greasy Fork</a>
+      <p class="note" style="margin-top:12px">Gdy oficjalna wersja przejdzie weryfikację, przycisk instalacji pojawi się tutaj.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>Librus Custom (nieoficjalny) · projekt niezależny, niepowiązany z Librusem</footer>
+
+<script>
+(function(){
+  var ua = navigator.userAgent;
+  var isEdge = /Edg\//.test(ua);
+  var isFirefox = /Firefox\//.test(ua);
+  var isChromium = /Chrome\//.test(ua) && !isEdge;
+
+  var chromium = document.getElementById('chromium');
+  if (isChromium) {
+    chromium.classList.remove('hide');
+    var base='https://cdn.jsdelivr.net/gh/alrra/browser-logos@main/src/';
+    var icon=document.getElementById('icoBrowser'), nm=document.getElementById('chromiumName');
+    function show(key,name){ icon.src=base+key+'/'+key+'.svg'; icon.style.visibility='visible'; nm.textContent=name; }
+    var brands=((navigator.userAgentData&&navigator.userAgentData.brands)||[]).map(function(x){return x.brand}).join('|');
+    var all=ua+'|'+brands;
+    var fallback=function(){
+      if(/Opera GX|OPRGX/i.test(all)) show('opera-gx','Opera GX');
+      else if(/OPR\/|Opera/.test(all)) show('opera','Opera');
+      else if(/Vivaldi/i.test(all)) show('vivaldi','Vivaldi');
+      else if(/SamsungBrowser/.test(all)) show('samsung-internet','Samsung Internet');
+      else if(/UCBrowser/.test(all)) show('uc','UC Browser');
+      else if(/Google Chrome/.test(brands) || !brands) show('chrome','Google Chrome');
+      else show('chromium','Chromium');
+    };
+    if (navigator.brave && navigator.brave.isBrave) {
+      navigator.brave.isBrave().then(function(b){ if(b) show('brave','Brave'); else fallback(); }, fallback);
+    } else fallback();
+    chromium.classList.add('you');
+  }
+  if (isEdge) document.getElementById('edge').classList.add('you');
+  if (isFirefox) document.getElementById('firefox').classList.add('you');
+
+  document.querySelectorAll('[data-toggle]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var box = document.getElementById(b.getAttribute('data-toggle'));
+      var open = box.hidden;
+      box.hidden = !open;
+      b.setAttribute('aria-expanded', open);
+    });
+  });
+})();
+</script>
+</body>
+</html>
