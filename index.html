@@ -75,10 +75,10 @@ footer{margin-top:28px;font-size:.85rem;color:var(--muted);text-align:center}
     </a>
   </section>
 
-  <!-- CHROME / BRAVE / CHROMIUM: tylko gdy user agent to Chromium bez Edge -->
-  <section class="card hide" id="chromium">
+  <!-- CHROME / BRAVE / CHROMIUM: zawsze widoczny (nazwa i ikona dopasowują się do wykrytej przeglądarki) -->
+  <section class="card" id="chromium">
     <img class="ico" id="icoBrowser" alt="" width="56" height="56" style="visibility:hidden">
-    <h2 id="chromiumName">Chromium</h2>
+    <h2 id="chromiumName">Google Chrome</h2>
     <p class="sub">Dodatek działa jako skrypt w Violentmonkey (darmowy menedżer skryptów).</p>
     <a class="btn" href="https://greasyfork.org/pl/scripts/561980-librus-custom-unofficial">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
@@ -111,35 +111,11 @@ footer{margin-top:28px;font-size:.85rem;color:var(--muted);text-align:center}
   <section class="card" id="firefox">
     <img class="ico" src="https://cdn.jsdelivr.net/gh/alrra/browser-logos@main/src/firefox/firefox.svg" alt="" width="56" height="56">
     <h2>Mozilla Firefox</h2>
-    <p class="sub">Oficjalna wersja jest w trakcie weryfikacji.</p>
-    <span class="badge">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      Czeka na zatwierdzenie
-    </span>
-    <span class="btn off">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      Wersja Firefox pojawi się po zatwierdzeniu
-    </span>
-    <button class="btn ghost" type="button" data-toggle="infoFirefox" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>
-      Jak zainstalować już teraz
-    </button>
-
-    <div class="info" id="infoFirefox" hidden>
-      <p><b>Zanim Mozilla zatwierdzi dodatek,</b> możesz używać wersji skryptowej. Potrzebujesz do niej Violentmonkey.</p>
-      <a class="vm" href="https://addons.mozilla.org/firefox/addon/violentmonkey/" target="_blank" rel="noopener">
-        <i>&lt;/&gt;</i>
-        <div><b>Violentmonkey</b><span>Kliknij, aby otworzyć w sklepie Firefox</span></div>
-      </a>
-      <ol>
-        <li>Kliknij kafelek Violentmonkey powyżej.</li>
-        <li>Wybierz <b>Dodaj do Firefoksa</b> i potwierdź uprawnienia przyciskiem <b>Dodaj</b>.</li>
-        <li>Otwórz stronę skryptu na Greasy Fork i kliknij <b>Zainstaluj ten skrypt</b>.</li>
-        <li>W oknie Violentmonkey kliknij <b>Potwierdź instalację</b>.</li>
-      </ol>
-      <a class="btn" href="https://greasyfork.org/pl/scripts/561980-librus-custom-unofficial">Otwórz skrypt na Greasy Fork</a>
-      <p class="note" style="margin-top:12px">Gdy oficjalna wersja przejdzie weryfikację, przycisk instalacji pojawi się tutaj.</p>
-    </div>
+    <p class="sub">Oficjalne rozszerzenie, instalacja jednym kliknięciem.</p>
+    <a class="btn" href="https://addons.mozilla.org/en-US/firefox/addon/l-custom-for-librus/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+      Zainstaluj w Firefox
+    </a>
   </section>
 
 </main>
@@ -153,30 +129,54 @@ footer{margin-top:28px;font-size:.85rem;color:var(--muted);text-align:center}
   var isFirefox = /Firefox\//.test(ua);
   var isChromium = /Chrome\//.test(ua) && !isEdge;
 
+  var main = document.querySelector('main');
+  var edge = document.getElementById('edge');
   var chromium = document.getElementById('chromium');
+  var firefox = document.getElementById('firefox');
+
+  // --- kafelek Chrome/Brave/Chromium: ikona i nazwa ---
+  var base = 'https://cdn.jsdelivr.net/gh/alrra/browser-logos@main/src/';
+  var icon = document.getElementById('icoBrowser');
+  var nm = document.getElementById('chromiumName');
+  function show(key, name){
+    icon.src = base + key + '/' + key + '.svg';
+    icon.style.visibility = 'visible';
+    nm.textContent = name;
+  }
+
   if (isChromium) {
-    chromium.classList.remove('hide');
-    var base='https://cdn.jsdelivr.net/gh/alrra/browser-logos@main/src/';
-    var icon=document.getElementById('icoBrowser'), nm=document.getElementById('chromiumName');
-    function show(key,name){ icon.src=base+key+'/'+key+'.svg'; icon.style.visibility='visible'; nm.textContent=name; }
-    var brands=((navigator.userAgentData&&navigator.userAgentData.brands)||[]).map(function(x){return x.brand}).join('|');
-    var all=ua+'|'+brands;
-    var fallback=function(){
-      if(/Opera GX|OPRGX/i.test(all)) show('opera-gx','Opera GX');
-      else if(/OPR\/|Opera/.test(all)) show('opera','Opera');
-      else if(/Vivaldi/i.test(all)) show('vivaldi','Vivaldi');
-      else if(/SamsungBrowser/.test(all)) show('samsung-internet','Samsung Internet');
-      else if(/UCBrowser/.test(all)) show('uc','UC Browser');
-      else if(/Google Chrome/.test(brands) || !brands) show('chrome','Google Chrome');
+    var brands = ((navigator.userAgentData && navigator.userAgentData.brands) || []).map(function(x){ return x.brand; }).join('|');
+    var all = ua + '|' + brands;
+    var fallback = function(){
+      if (/Opera GX|OPRGX/i.test(all)) show('opera-gx','Opera GX');
+      else if (/OPR\/|Opera/.test(all)) show('opera','Opera');
+      else if (/Vivaldi/i.test(all)) show('vivaldi','Vivaldi');
+      else if (/SamsungBrowser/.test(all)) show('samsung-internet','Samsung Internet');
+      else if (/UCBrowser/.test(all)) show('uc','UC Browser');
+      else if (/Google Chrome/.test(brands) || !brands) show('chrome','Google Chrome');
       else show('chromium','Chromium');
     };
     if (navigator.brave && navigator.brave.isBrave) {
-      navigator.brave.isBrave().then(function(b){ if(b) show('brave','Brave'); else fallback(); }, fallback);
+      navigator.brave.isBrave().then(function(b){ if (b) show('brave','Brave'); else fallback(); }, fallback);
     } else fallback();
-    chromium.classList.add('you');
+  } else {
+    // użytkownik nie siedzi na Chromium – pokazujemy ogólny kafelek Chrome
+    show('chrome','Google Chrome');
   }
-  if (isEdge) document.getElementById('edge').classList.add('you');
-  if (isFirefox) document.getElementById('firefox').classList.add('you');
+
+  // --- wyróżnienie i ustawienie Twojej przeglądarki pośrodku ---
+  var mine = null;
+  if (isEdge) mine = edge;
+  else if (isFirefox) mine = firefox;
+  else if (isChromium) mine = chromium;
+
+  if (mine) {
+    mine.classList.add('you');
+    var others = [edge, chromium, firefox].filter(function(c){ return c !== mine; });
+    main.appendChild(others[0]);
+    main.appendChild(mine);
+    main.appendChild(others[1]);
+  }
 
   document.querySelectorAll('[data-toggle]').forEach(function(b){
     b.addEventListener('click', function(){
